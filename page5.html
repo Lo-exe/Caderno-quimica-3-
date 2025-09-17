@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocidade Média da Reação - Cinética Química</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .main-title {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        .professor-info {
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 5px solid #4caf50;
+            text-align: center;
+        }
+
+        .professor-info h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        .professor-info p {
+            margin: 5px 0;
+            color: #388e3c;
+        }
+
+        .content-section {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 5px solid #ff9a9e;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #ff6b9d;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .formula-container {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border: 2px solid #ff9a9e;
+            text-align: center;
+        }
+
+        .formula {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .formula-large {
+            font-size: 2.5rem;
+        }
+
+        .formula-explanation {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .reaction-equation {
+            background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #7b1fa2;
+            margin: 20px 0;
+            border: 2px solid #9c27b0;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .data-table th {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .data-table td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .data-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .calculation-step {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #ff9800;
+        }
+
+        .step-title {
+            font-weight: bold;
+            color: #f57c00;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .calculation {
+            font-size: 1.3rem;
+            font-family: 'Courier New', monospace;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .result {
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 10px 0;
+        }
+
+        .exercise-box {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border: 2px solid #2196f3;
+        }
+
+        .exercise-title {
+            font-weight: bold;
+            color: #1976d2;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .law-definition {
+            background: linear-gradient(135deg, #fce4ec, #f8bbd9);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #e91e63;
+        }
+
+        .law-title {
+            font-weight: bold;
+            color: #c2185b;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .important-note {
+            background: linear-gradient(135deg, #fff8e1, #ffecb3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        .important-note strong {
+            color: #f57c00;
+        }
+
+        .concentration-list {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #ff9a9e;
+        }
+
+        .concentration-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .concentration-list li {
+            padding: 5px 0;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding: 20px 0;
+        }
+
+        .nav-button {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 154, 158, 0.3);
+        }
+
+        .nav-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 154, 158, 0.4);
+        }
+
+        .star-button {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4caf50, #81c784);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .star-button:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 15px 40px rgba(76, 175, 80, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .main-title {
+                font-size: 2rem;
+            }
+
+            .formula {
+                font-size: 1.5rem;
+            }
+
+            .navigation {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .data-table {
+                font-size: 0.9rem;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container fade-in">
+        <div class="header">
+            <h1 class="main-title">Velocidade Média da Reação</h1>
+            <p class="subtitle">Determinação quantitativa e Lei da Velocidade</p>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">Conceito de Velocidade Média</h2>
+            <p>Considerando uma reação genérica:</p>
+            
+            <div class="reaction-equation">
+                aX + bY → cZ
+            </div>
+
+            <h3 style="color: #ff6b9d; margin: 20px 0;">Fórmula da Velocidade Média:</h3>
+            <div class="formula-container">
+                <div class="formula formula-large">Vm = -1/a × Δ[X]/Δt = -1/b × Δ[Y]/Δt = +1/c × [Z]/Δt</div>
+            </div>
+
+            <h3 style="color: #ff6b9d; margin: 20px 0;">Calculando a Vm da reação estudada:</h3>
+            <div class="calculation-step">
+                <div class="calculation">
+                    Vm = -1/1 × 2/3 = -1/3 × 6/2 = +1/4 × 4/2<br>
+                    Vm = -2 + 2 = 2   Vm = 2 mol/L·s
+                </div>
+            </div>
+
+            <div class="concentration-list">
+                <h4 style="color: #ff6b9d; margin-bottom: 10px;">Concentrações:</h4>
+                <ul>
+                    <li>[NH₃] = 4 mol/L·s</li>
+                    <li>[N₂] = 2 mol/L·s</li>
+                    <li>[H₂] = 6 mol/L·s</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">Exercício</h2>
+            <div class="exercise-box">
+                <div class="exercise-title">Problema:</div>
+                <p>Em um recipiente de 1L de reação, foi iniciado com 10 mols de N₂ e 30 mols de H₂. Após 5 minutos, verificou-se que 4 mols de NH₃ haviam sido formados. Calcule a velocidade de consumo do H₂ e a velocidade média da reação.</p>
+                
+                <div class="reaction-equation">
+                    N₂(g) + 3H₂(g) → 2NH₃(g)
+                </div>
+
+                <h4 style="color: #1976d2; margin: 20px 0;">Tabela de dados:</h4>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>t(s)</th>
+                            <th>N₂</th>
+                            <th>H₂</th>
+                            <th>NH₃</th>
+                            <th>Estequiometria</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>0</td>
+                            <td>10</td>
+                            <td>30</td>
+                            <td>0</td>
+                            <td>2 mol → 2 mol NH₃</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>?</td>
+                            <td>?</td>
+                            <td>4</td>
+                            <td>X → 4 mol NH₃</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td>2.6 mol</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="calculation-step">
+                    <div class="step-title">Cálculos:</div>
+                    <div class="calculation">
+                        Vm = 1/2 × 4/5 = 0.4 mol<br>
+                        V[H₂] = 6/5 = 1.2 mol/L·s
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">Lei da Velocidade</h2>
+            
+            <div class="law-definition">
+                <div class="law-title">Definição:</div>
+                <p>É uma expressão matemática que relaciona a velocidade de uma reação com a concentração dos reagentes.</p>
+            </div>
+
+            <p><strong>Para:</strong> aX + bY → produtos</p>
+
+            <h3 style="color: #ff6b9d; margin: 20px 0;">Lei de Guldberg (1867)</h3>
+            <p>A velocidade de uma reação é diretamente proporcional ao produto das concentrações dos reagentes para cada temperatura, elevada a expoentes determinados por experimentos.</p>
+
+            <div class="formula-container">
+                <div class="formula formula-large">V = k·[X]ᵐ·[Y]ⁿ</div>
+                <div class="formula-explanation">
+                    <strong>Onde:</strong><br>
+                    V = velocidade<br>
+                    [X] e [Y] = concentração dos reagentes<br>
+                    k = constante<br>
+                    m e n = expoentes determinados experimentalmente
+                </div>
+            </div>
+
+            <div class="law-definition">
+                <div class="law-title">O que significa a constante "k"?</div>
+                <p>É uma medida da velocidade intrínseca de uma reação e incorpora os fatores da teoria das colisões.</p>
+            </div>
+
+            <div class="important-note">
+                <strong>Importante:</strong> A velocidade das reações depende da temperatura
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">Exercícios</h2>
+            
+            <div class="exercise-box">
+                <div class="exercise-title">1- Determine a expressão da velocidade e a ordem das reações</div>
+                
+                <h4 style="color: #1976d2; margin: 20px 0;">a) 2N₂O₅ → 4NO₂ + O₂</h4>
+                
+                <div class="calculation-step">
+                    <div class="calculation">
+                        [N₂O₅] → velocidade<br>
+                        2 → 2¹   V = k·[N₂O₅]¹<br>
+                        3 → 3¹   1ª ordem
+                    </div>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>[N₂O₅]</th>
+                            <th>V (mol/L·s)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>0,010</td>
+                            <td>0,015</td>
+                        </tr>
+                        <tr>
+                            <td>0,020</td>
+                            <td>0,032</td>
+                        </tr>
+                        <tr>
+                            <td>0,030</td>
+                            <td>0,048</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4 style="color: #1976d2; margin: 20px 0;">b) CH₃CHO(g) → CH₄ + CO₂(g)</h4>
+                
+                <div class="calculation-step">
+                    <div class="calculation">
+                        [CH₃CHO] → velocidade<br>
+                        2² → 4   V = k·[CH₃CHO]²<br>
+                        2² → 9   2ª ordem
+                    </div>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>[CH₃CHO]</th>
+                            <th>V (mol/L·s)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>0,010</td>
+                            <td>0,085</td>
+                        </tr>
+                        <tr>
+                            <td>0,020</td>
+                            <td>0,340</td>
+                        </tr>
+                        <tr>
+                            <td>0,030</td>
+                            <td>0,765</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-button" onclick="goBack()">← Voltar para Página Anterior</button>
+            <div class="star-button" onclick="navigateToNextPage()">★</div>
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+            // Transição suave para voltar
+            document.body.style.transition = 'opacity 0.5s ease-out';
+            document.body.style.opacity = '0';
+            
+            setTimeout(() => {
+                window.location.href = 'page4.html';
+            }, 500);
+        }
+
+        function navigateToNextPage() {
+            // Esta é a última página do conteúdo
+            alert('Esta é a última página do conteúdo! Clique em "Voltar" para navegar pelas páginas anteriores ou retorne ao início.');
+        }
+
+        // Adicionar animações aos elementos quando entram na viewport
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.content-section');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.animation = 'fadeIn 0.8s ease-in forwards';
+                }
+            });
+        }
+
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+
+        // Efeito de partículas no fundo (opcional)
+        function createParticles() {
+            const container = document.querySelector('.container');
+            
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = '3px';
+                particle.style.height = '3px';
+                particle.style.background = 'rgba(255, 154, 158, 0.4)';
+                particle.style.borderRadius = '50%';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animation = `float ${4 + Math.random() * 3}s ease-in-out infinite`;
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                
+                document.body.appendChild(particle);
+            }
+        }
+
+        // Adicionar keyframes para animação das partículas
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.6; }
+                50% { transform: translateY(-25px) rotate(180deg); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Inicializar partículas
+        createParticles();
+    </script>
+</body>
+</html>
+

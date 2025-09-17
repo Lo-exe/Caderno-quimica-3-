@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fatores que Afetam a Velocidade - Cinética Química</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            padding: 40px;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+        }
+
+        .title {
+            color: #667eea;
+            font-size: 2.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            font-style: italic;
+        }
+
+        .factors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .factor-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .factor-card:nth-child(2) {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .factor-card:nth-child(3) {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .factor-card:nth-child(4) {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .factor-card:nth-child(5) {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #2c3e50;
+        }
+
+        .factor-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .factor-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255,255,255,0.1);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+
+        .factor-card:hover::before {
+            opacity: 1;
+            transform: rotate(45deg) translate(50px, 50px);
+        }
+
+        .factor-number {
+            font-size: 3rem;
+            font-weight: bold;
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            z-index: 1;
+        }
+
+        .factor-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .factor-description {
+            font-size: 1.1rem;
+            z-index: 2;
+            position: relative;
+        }
+
+        .formula {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .catalyst-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .catalyst-title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .energy-diagram {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: inset 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .diagram-title {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .energy-graph {
+            width: 100%;
+            background: white;
+            position: relative;
+            border: 2px solid #2c3e50;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .axis-label {
+            position: absolute;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        .y-axis-label {
+            left: -30px;
+            top: 10px;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+
+        .x-axis-label {
+            bottom: -30px;
+            right: 10px;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 3px;
+            border-radius: 2px;
+        }
+
+        .legend-blue {
+            background: #3498db;
+        }
+
+        .legend-green {
+            background: #27ae60;
+        }
+
+        .activation-graph {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .back-button {
+            background: #34495e;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-button:hover {
+            background: #2c3e50;
+            transform: translateX(-5px);
+        }
+
+        .star-navigation {
+            width: 80px;
+            height: 80px;
+            background: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .star-navigation:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .star-navigation .star {
+            color: white;
+            font-size: 2rem;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8e6cf 0%, #dcedc1 100%);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #27ae60;
+            color: #2c3e50;
+        }
+
+        @media (max-width: 768px) {
+            .factors-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .factor-card {
+                padding: 20px;
+            }
+            
+            .catalyst-section {
+                padding: 20px;
+            }
+            
+            .energy-graph {
+                height: 200px;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">Fatores que Afetam a Velocidade</h1>
+            <p class="subtitle">Elementos que influenciam a velocidade das reações químicas</p>
+        </div>
+
+        <div class="factors-grid">
+            <div class="factor-card">
+                <div class="factor-number">1</div>
+                <h3 class="factor-title">Concentração</h3>
+                <div class="formula">↑ C → ↑ V</div>
+                <p class="factor-description">Quanto maior a concentração dos reagentes, maior será a velocidade da reação química.</p>
+            </div>
+
+            <div class="factor-card">
+                <div class="factor-number">2</div>
+                <h3 class="factor-title">Pressão</h3>
+                <div class="formula">↑ P → ↑ V</div>
+                <p class="factor-description">O aumento da pressão em reações gasosas resulta em maior velocidade de reação.</p>
+            </div>
+
+            <div class="factor-card">
+                <div class="factor-number">3</div>
+                <h3 class="factor-title">Temperatura</h3>
+                <div class="formula">Regra de Van't Hoff</div>
+                <p class="factor-description">A cada 10°C de aumento na temperatura, a velocidade da reação dobra.</p>
+            </div>
+
+            <div class="factor-card">
+                <div class="factor-number">4</div>
+                <h3 class="factor-title">Superfície de Contato</h3>
+                <div class="formula">↑ Área → ↑ V</div>
+                <p class="factor-description">Maior área de contato entre os reagentes aumenta a velocidade da reação.</p>
+            </div>
+
+            <div class="factor-card">
+                <div class="factor-number">5</div>
+                <h3 class="factor-title">Catalisador</h3>
+                <div class="formula">Diminui Ea</div>
+                <p class="factor-description">Diminui a energia de ativação necessária para alcançar o complexo ativado.</p>
+            </div>
+        </div>
+
+        <div class="catalyst-section">
+            <h2 class="catalyst-title">Reflexo da Presença/Ausência do Catalisador</h2>
+            
+            <div class="energy-diagram">
+                <h3 class="diagram-title">Energia de Ativação com e sem Catalisador</h3>
+                
+                <div class="energy-graph">
+                    <div class="axis-label y-axis-label">Energia (kJ/mol)</div>
+                    <div class="axis-label x-axis-label">Caminho da reação</div>
+                    <img src="graph_ativacao.png" alt="Gráfico de Energia de Ativação" class="activation-graph">
+                </div>
+                
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color legend-blue"></div>
+                        <span>Sem Catalisador</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-green"></div>
+                        <span>Com Catalisador</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <strong>Importante:</strong> O catalisador não altera a energia dos reagentes e produtos, apenas reduz a energia de ativação, tornando a reação mais rápida.
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="back-button" onclick="goBack()">
+                ← Voltar para Página Anterior
+            </button>
+            
+            <div class="star-navigation" onclick="navigateToNextPage()">
+                <span class="star">★</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+            document.body.style.transition = 'opacity 0.5s ease-out';
+            document.body.style.opacity = '0';
+            
+            setTimeout(() => {
+                window.location.href = 'page2.html';
+            }, 500);
+        }
+
+        function navigateToNextPage() {
+            // Navegar para a página 4
+            document.body.style.transition = 'opacity 0.5s ease-out';
+            document.body.style.opacity = '0';
+            
+            setTimeout(() => {
+                window.location.href = 'page4.html';
+            }, 500);
+        }
+
+        // Adicionar animações aos elementos quando entram na viewport
+        function animateOnScroll() {
+            const cards = document.querySelectorAll('.factor-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.animation = `slideInUp 0.6s ease-out`;
+                        }, index * 100);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            cards.forEach(card => {
+                observer.observe(card);
+            });
+        }
+
+        // Adicionar efeito de hover nas cartas dos fatores
+        function addCardEffects() {
+            const cards = document.querySelectorAll('.factor-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.animation = 'pulse 0.6s ease-in-out infinite';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.animation = 'none';
+                });
+            });
+        }
+
+        // Inicializar efeitos quando a página carregar
+        window.addEventListener('load', () => {
+            animateOnScroll();
+            addCardEffects();
+        });
+
+        // Adicionar efeito de transição suave ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease-in';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
+
